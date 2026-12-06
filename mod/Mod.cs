@@ -11,7 +11,7 @@ namespace Autozapis
     public sealed class Mod : IUserMod
     {
         internal const string Nazwa = "Rotating AutoSave";
-        internal const string Wersja = "1.0";
+        internal const string Wersja = "1.0.1";
         public string Name => Nazwa + " " + Wersja;
         public string Description => T("Autozapis co X minut do kilku slotów na miasto – najstarszy jest nadpisywany. Nie rusza Twoich zapisów.",
                                        "Autosave every X minutes into a few slots per city – the oldest is overwritten. Never touches your own saves.");

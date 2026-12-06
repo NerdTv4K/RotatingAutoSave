@@ -124,8 +124,7 @@ namespace Autozapis
                 mojaPauza = true;
             }
             if (mojaPauza)
-                Komunikat.Pokaz(Mod.T("Autozapis: gra wstrzymana na czas zapisu – zapis w trakcie symulacji może uszkodzić plik.\nJeśli to przeszkadza, wyłączysz to w Opcje → " + Mod.Nazwa + ".",
-                                      "Autosave: game paused while saving – saving during simulation can corrupt the file.\nIf it bothers you, turn it off in Options → " + Mod.Nazwa + "."), 0f);
+                Komunikat.Pokaz(TekstPauzy(), 0f);
             else if (Ustawienia.Komunikat.value) Komunikat.Pokaz(Mod.T("Autozapis: zapisuję…", "Autosave: saving…"), 0f);
             panel.AutoSave(nazwa); // ta sama metoda, której używa wbudowany autozapis gry
             widzialemZapis = SavePanel.isSaving;
@@ -150,12 +149,19 @@ namespace Autozapis
             if (ok) Log.Info("zapisano w " + s.ToString("0.0") + " s: " + Path.GetFileName(oczekiwany));
             else Log.Info("zapis pominięty: " + powod);
             bool wznowiono = Wznow();
-            if (Ustawienia.Komunikat.value || wznowiono)
-                Komunikat.Pokaz((ok ? Mod.T("Autozapis: zapisano", "Autosave: saved") : Mod.T("Autozapis: pominięto", "Autosave: skipped"))
-                                + (wznowiono ? Mod.T(" – gra wznowiona", " – game resumed") : ""), 3f);
+            var wynik = ok ? Mod.T("Autozapis: zapisano", "Autosave: saved") : Mod.T("Autozapis: pominięto", "Autosave: skipped");
+            // Zapis trwa często 2–3 s – za krótko, żeby przeczytać wyjaśnienie pauzy. Gra rusza od razu,
+            // a wyjaśnienie zostaje jeszcze 8 s z dopiskiem o wyniku.
+            if (wznowiono)
+                Komunikat.Pokaz(TekstPauzy() + "\n" + wynik + Mod.T(" – gra wznowiona.", " – game resumed."), 8f);
+            else if (Ustawienia.Komunikat.value) Komunikat.Pokaz(wynik, 4f);
             else Komunikat.Ukryj();
             oczekiwany = null;
         }
+
+        static string TekstPauzy() =>
+            Mod.T("Autozapis: gra wstrzymana na czas zapisu – zapis w trakcie symulacji może uszkodzić plik.\nJeśli to przeszkadza, wyłączysz to w Opcje → " + Mod.Nazwa + ".",
+                  "Autosave: game paused while saving – saving during simulation can corrupt the file.\nIf it bothers you, turn it off in Options → " + Mod.Nazwa + ".");
 
         // Zdejmuje tylko pauzę założoną przez mod.
         bool Wznow()

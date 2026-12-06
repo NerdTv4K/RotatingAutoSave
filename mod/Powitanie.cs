@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using ColossalFramework.IO;
 using NerdTVWspolne;
 
@@ -11,7 +11,7 @@ namespace Autozapis
         private static string Zapisana { get { try { return File.Exists(Plik) ? File.ReadAllText(Plik).Trim() : null; } catch { return null; } } }
 
         // Lista zmian bieżącej wersji – podmieniać przy każdym wydaniu.
-        private static string Zmiany => Mod.T("• Pierwsza wersja.", "• First version.");
+        private static string Zmiany => Mod.T("• Komunikat o pauzie zostaje teraz na ekranie jeszcze 8 s po zapisie – wcześniej znikał po 2–3 s, zanim dało się go przeczytać.", "• The pause notice now stays on screen for 8 more seconds after saving – before, it vanished after 2–3 s, too fast to read.");
 
         internal static void PokazWMenu()
         {
