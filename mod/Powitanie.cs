@@ -1,0 +1,40 @@
+using System.IO;
+using ColossalFramework.IO;
+using NerdTVWspolne;
+
+namespace Autozapis
+{
+    // Wpis tego moda we WSPÓLNYM oknie modów NerdTV (_ModWspolne\WspolnePowitanie.cs).
+    internal static class Powitanie
+    {
+        private static string Plik => Path.Combine(DataLocation.localApplicationData, "Autozapis_powitanie.txt");
+        private static string Zapisana { get { try { return File.Exists(Plik) ? File.ReadAllText(Plik).Trim() : null; } catch { return null; } } }
+
+        // Lista zmian bieżącej wersji – podmieniać przy każdym wydaniu.
+        private static string Zmiany => Mod.T("• Pierwsza wersja.", "• First version.");
+
+        internal static void PokazWMenu()
+        {
+            var zapisana = Zapisana;
+            if (zapisana == Mod.Wersja) return;
+            WspolnePowitanie.Zglos(Mod.Nazwa, Mod.Wersja, zapisana != null, () => Zmiany, () => new[]
+            {
+                Mod.T("Co kilka minut gry mod zapisuje miasto do osobnego zapisu „<miasto> – auto 1…N”. Gdy wszystkie sloty są zajęte, nadpisuje najstarszy – plików nie przybywa. Zapis idzie dokładnie tą samą drogą co wbudowany autozapis gry.",
+                      "Every few minutes of play the mod saves the city to a separate save \"<city> – auto 1…N\". When all slots are used, the oldest is overwritten – no new files pile up. Saving uses exactly the same path as the game's built-in autosave."),
+                Mod.T("• Twoich ręcznych zapisów mod nigdy nie rusza.\n• Nie zapisuje na pauzie, w edytorach ani w trakcie innego zapisu.\n• Nie zmienia niczego w symulacji i nie używa Harmony.\n• Opcje → " + Mod.Nazwa + " – co ile minut, liczba slotów, komunikat, sprzątanie starych autozapisów.",
+                      "• Your own saves are never touched.\n• Doesn't save while paused, in editors or during another save.\n• Changes nothing in the simulation and doesn't use Harmony.\n• Options → " + Mod.Nazwa + " – interval, number of slots, notice, cleanup of old autosaves."),
+            }, () => File.WriteAllText(Plik, Mod.Wersja), Teksty);
+        }
+
+        internal static void Usun() => WspolnePowitanie.Usun();
+
+        internal static TekstyOkna Teksty() => Mod.PL
+            ? new TekstyOkna
+            {
+                Witaj = "Witaj w {0}!", Zaktualizowano = "{0} – zaktualizowano do {1}",
+                WitajWiele = "Witaj w modach NerdTV!", AktualizacjeWiele = "Mody NerdTV – co nowego",
+                CoNowego = "Co nowego:", Nowy = "nowy", Pozniej = "Przypomnij później", NiePokazuj = "Nie pokazuj więcej",
+            }
+            : new TekstyOkna();
+    }
+}
