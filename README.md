@@ -12,6 +12,7 @@ Every few minutes of play (5–60, default 15) the mod saves the current city to
 - **Pause while saving** – the simulation is paused for the few seconds of saving (saving while it runs can corrupt the file in big cities) and resumed only if the mod paused it.
 - **Slots and cleanup** (`Sloty` in `Licznik.cs`) – picks the first free slot or the oldest one; optional cleanup deletes only this mod's `– auto N` files of cities not played for N days. Your own saves are never touched.
 - **Options** (`Mod.cs`) – stored in the game's own settings file `NerdTVAutozapis.cgs`.
+- **Languages** (`Tlumaczenia.cs`) – all 9 game languages, picked from the game's language setting (never changed by the mod).
 
 No Harmony, no patches, nothing changed in the simulation. Every step is wrapped in try/catch – an error skips one save and is logged as `[Autozapis]` in `output_log.txt`.
 

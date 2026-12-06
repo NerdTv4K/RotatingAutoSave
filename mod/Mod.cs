@@ -16,15 +16,22 @@ namespace Autozapis
         public string Description => T("Autozapis co X minut do kilku slotów na miasto – najstarszy jest nadpisywany. Nie rusza Twoich zapisów.",
                                        "Autosave every X minutes into a few slots per city – the oldest is overwritten. Never touches your own saves.");
 
-        internal static bool PL
+        // Język ustawiony w grze (2 litery: pl, en, de, es, fr, ko, pt, ru, zh) – tylko odczyt, mod nigdy go nie zmienia.
+        internal static string Jezyk
         {
             get
             {
-                try { var j = ColossalFramework.Globalization.LocaleManager.instance.language; return j != null && j.StartsWith("pl", StringComparison.OrdinalIgnoreCase); }
-                catch { return false; }
+                try
+                {
+                    var j = ColossalFramework.Globalization.LocaleManager.instance.language;
+                    return string.IsNullOrEmpty(j) ? "en" : j.Substring(0, Math.Min(2, j.Length)).ToLowerInvariant();
+                }
+                catch { return "en"; }
             }
         }
-        internal static string T(string pl, string en) => PL ? pl : en;
+        internal static bool PL => Jezyk == "pl";
+        // PL i EN w kodzie; pozostałe języki gry z Tlumaczenia.cs (klucz = tekst angielski), brak → angielski.
+        internal static string T(string pl, string en) { var j = Jezyk; return j == "pl" ? pl : j == "en" ? en : Tlumaczenia.Daj(en, j); }
 
         public Mod() { Ustawienia.Przygotuj(); }
 

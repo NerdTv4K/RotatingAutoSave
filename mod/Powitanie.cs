@@ -11,7 +11,7 @@ namespace Autozapis
         private static string Zapisana { get { try { return File.Exists(Plik) ? File.ReadAllText(Plik).Trim() : null; } catch { return null; } } }
 
         // Lista zmian bieżącej wersji – podmieniać przy każdym wydaniu.
-        private static string Zmiany => Mod.T("• Komunikat o pauzie zostaje teraz na ekranie jeszcze 8 s po zapisie – wcześniej znikał po 2–3 s, zanim dało się go przeczytać.", "• The pause notice now stays on screen for 8 more seconds after saving – before, it vanished after 2–3 s, too fast to read.");
+        private static string Zmiany => Mod.T("• Komunikat o pauzie zostaje teraz na ekranie jeszcze 8 s po zapisie – wcześniej znikał po 2–3 s, zanim dało się go przeczytać.\n• Wszystkie języki gry: dodane niemiecki, hiszpański, francuski, koreański, portugalski, rosyjski i chiński.","• The pause notice now stays on screen for 8 more seconds after saving – before, it vanished after 2–3 s, too fast to read.\n• All game languages: German, Spanish, French, Korean, Portuguese, Russian and Chinese added.");
 
         internal static void PokazWMenu()
         {
@@ -28,13 +28,16 @@ namespace Autozapis
 
         internal static void Usun() => WspolnePowitanie.Usun();
 
-        internal static TekstyOkna Teksty() => Mod.PL
-            ? new TekstyOkna
-            {
-                Witaj = "Witaj w {0}!", Zaktualizowano = "{0} – zaktualizowano do {1}",
-                WitajWiele = "Witaj w modach NerdTV!", AktualizacjeWiele = "Mody NerdTV – co nowego",
-                CoNowego = "Co nowego:", Nowy = "nowy", Pozniej = "Przypomnij później", NiePokazuj = "Nie pokazuj więcej",
-            }
-            : new TekstyOkna();
+        internal static TekstyOkna Teksty() => new TekstyOkna
+        {
+            Witaj = Mod.T("Witaj w {0}!", "Welcome to {0}!"),
+            Zaktualizowano = Mod.T("{0} – zaktualizowano do {1}", "{0} – updated to {1}"),
+            WitajWiele = Mod.T("Witaj w modach NerdTV!", "Welcome to NerdTV mods!"),
+            AktualizacjeWiele = Mod.T("Mody NerdTV – co nowego", "NerdTV mods – what's new"),
+            CoNowego = Mod.T("Co nowego:", "What's new:"),
+            Nowy = Mod.T("nowy", "New"),
+            Pozniej = Mod.T("Przypomnij później", "Remind me later"),
+            NiePokazuj = Mod.T("Nie pokazuj więcej", "Don't show again"),
+        };
     }
 }
