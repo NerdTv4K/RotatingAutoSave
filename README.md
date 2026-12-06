@@ -1,6 +1,6 @@
 # Rotating AutoSave (Cities: Skylines)
 
-Source code of **[Rotating AutoSave](https://steamcommunity.com/sharedfiles/filedetails/?id=WORKSHOP_ID)**, a Cities: Skylines mod by NerdTV4K.
+Source code of **[Rotating AutoSave](https://steamcommunity.com/sharedfiles/filedetails/?id=3851833582)**, a Cities: Skylines mod by NerdTV4K.
 
 > The code is published so you can see exactly what the mod does. See [LICENSE](LICENSE) – reading, building for yourself and reporting bugs is welcome; re-uploading the mod or reusing the code requires permission.
 
